@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d28c80614f93480499c9a9262f2fb6b4" Name="Diagram1" ZoomLevel="37">
+        <EntityTypeShape EntityType="DocSignerModel.document_objects" Width="1.5" PointX="9.75" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DocSignerModel.document_pages" Width="1.5" PointX="7.5" PointY="19.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DocSignerModel.DocumentAuditHistory" Width="1.5" PointX="7.5" PointY="15.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DocSignerModel.DocumentPermission" Width="1.5" PointX="7.5" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DocSignerModel.document" Width="1.5" PointX="5.25" PointY="18.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DocSignerModel.DocumentSignature" Width="1.5" PointX="10.5" PointY="19.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DocSignerModel.role" Width="1.5" PointX="0.75" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="DocSignerModel.UserLoginHistory" Width="1.5" PointX="5.25" PointY="23" IsExpanded="true" />
+        <EntityTypeShape EntityType="DocSignerModel.UserProfile" Width="1.5" PointX="5.25" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DocSignerModel.user" Width="1.5" PointX="3" PointY="10.875" IsExpanded="true" />
+        <AssociationConnector Association="DocSignerModel.FK__document___Assig__7F2BE32F" ManuallyRouted="false" />
+        <AssociationConnector Association="DocSignerModel.FK__document___PageI__7E37BEF6" ManuallyRouted="false" />
+        <AssociationConnector Association="DocSignerModel.FK__document___Docum__7B5B524B" ManuallyRouted="false" />
+        <AssociationConnector Association="DocSignerModel.FK__DocumentA__Docum__08B54D69" ManuallyRouted="false" />
+        <AssociationConnector Association="DocSignerModel.FK__DocumentA__UserI__09A971A2" ManuallyRouted="false" />
+        <AssociationConnector Association="DocSignerModel.FK__DocumentP__Docum__75A278F5" ManuallyRouted="false" />
+        <AssociationConnector Association="DocSignerModel.FK__DocumentP__UserI__76969D2E" ManuallyRouted="false" />
+        <AssociationConnector Association="DocSignerModel.FK__DocumentS__Docum__02084FDA" ManuallyRouted="false" />
+        <AssociationConnector Association="DocSignerModel.FK__documents__Sende__6E01572D" ManuallyRouted="false" />
+        <AssociationConnector Association="DocSignerModel.FK__DocumentS__UserI__02FC7413" ManuallyRouted="false" />
+        <AssociationConnector Association="DocSignerModel.FK__UserLogin__UserI__693CA210" ManuallyRouted="false" />
+        <AssociationConnector Association="DocSignerModel.FK__UserProfi__UserI__66603565" ManuallyRouted="false" />
+        <AssociationConnector Association="DocSignerModel.UserRoles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

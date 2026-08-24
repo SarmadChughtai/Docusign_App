@@ -1,0 +1,938 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DocSignerModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="document_objects">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="PageId" Type="int" />
+          <Property Name="ObjType" Type="varchar" MaxLength="200" />
+          <Property Name="PositionX" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="PositionY" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Width" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Height" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="ContentData" Type="varchar" MaxLength="200" />
+          <Property Name="AssignedUserId" Type="int" />
+        </EntityType>
+        <EntityType Name="document_pages">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="DocumentId" Type="int" />
+          <Property Name="PageNumber" Type="int" Nullable="false" />
+          <Property Name="PaageImageUrl" Type="varchar(max)" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DocumentAuditHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="DocumentId" Type="int" />
+          <Property Name="ActionTaken" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="LogTime" Type="datetime" />
+          <Property Name="UserId" Type="int" />
+        </EntityType>
+        <EntityType Name="DocumentPermission">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="DocumentId" Type="int" />
+          <Property Name="PermissionType" Type="varchar" MaxLength="50" />
+          <Property Name="IsViewed" Type="bit" />
+          <Property Name="ViewedAt" Type="datetime" />
+          <Property Name="UserId" Type="int" />
+        </EntityType>
+        <EntityType Name="documents">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="FilePath" Type="varchar(max)" />
+          <Property Name="SenderId" Type="int" />
+          <Property Name="DocumentStatus" Type="varchar" MaxLength="50" />
+          <Property Name="WorkflowNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="TotalPages" Type="int" />
+          <Property Name="FileSizeInKB" Type="int" />
+          <Property Name="CreatedAt" Type="datetime" />
+          <Property Name="UpdatedAt" Type="datetime" />
+          <Property Name="CompletedAt" Type="datetime" />
+          <Property Name="Deadline" Type="datetime" />
+          <Property Name="BoxesJson" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="DocumentSignatures">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="DocumentId" Type="int" />
+          <Property Name="SigningOrder" Type="int" />
+          <Property Name="IsCompleted" Type="bit" />
+          <Property Name="AssignedAt" Type="datetime" />
+          <Property Name="SignedAt" Type="datetime" />
+          <Property Name="UserId" Type="int" />
+        </EntityType>
+        <EntityType Name="roles">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Role_Name" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="UserLoginHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="LoginTime" Type="datetime" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="UserProfiles">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="100" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="PhoneNumber" Type="varchar" MaxLength="20" />
+          <Property Name="CompanyName" Type="varchar" MaxLength="30" />
+          <Property Name="Designation" Type="varchar" MaxLength="100" />
+          <Property Name="UserDefaultSign" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="UserRoles">
+          <Key>
+            <PropertyRef Name="UserId" />
+            <PropertyRef Name="RoleId" />
+          </Key>
+          <Property Name="UserId" Type="int" Nullable="false" />
+          <Property Name="RoleId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Password" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="createdat" Type="datetime" />
+          <Property Name="Name" Type="nvarchar" MaxLength="255" />
+          <Property Name="PasswordResetToken" Type="nvarchar" MaxLength="200" />
+          <Property Name="PasswordResetTokenExpiry" Type="datetime" />
+        </EntityType>
+        <Association Name="FK__document___Assig__2739D489">
+          <End Role="users" Type="Self.users" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="document_objects" Type="Self.document_objects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="document_objects">
+              <PropertyRef Name="AssignedUserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__document___Docum__7B5B524B">
+          <End Role="documents" Type="Self.documents" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="document_pages" Type="Self.document_pages" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="documents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="document_pages">
+              <PropertyRef Name="DocumentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__document___PageI__7E37BEF6">
+          <End Role="document_pages" Type="Self.document_pages" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="document_objects" Type="Self.document_objects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="document_pages">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="document_objects">
+              <PropertyRef Name="PageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocumentA__Docum__08B54D69">
+          <End Role="documents" Type="Self.documents" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DocumentAuditHistory" Type="Self.DocumentAuditHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="documents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DocumentAuditHistory">
+              <PropertyRef Name="DocumentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocumentA__UserI__2A164134">
+          <End Role="users" Type="Self.users" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DocumentAuditHistory" Type="Self.DocumentAuditHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DocumentAuditHistory">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocumentP__Docum__75A278F5">
+          <End Role="documents" Type="Self.documents" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DocumentPermission" Type="Self.DocumentPermission" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="documents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DocumentPermission">
+              <PropertyRef Name="DocumentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocumentP__UserI__29221CFB">
+          <End Role="users" Type="Self.users" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DocumentPermission" Type="Self.DocumentPermission" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DocumentPermission">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocumentS__Docum__02084FDA">
+          <End Role="documents" Type="Self.documents" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DocumentSignatures" Type="Self.DocumentSignatures" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="documents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DocumentSignatures">
+              <PropertyRef Name="DocumentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__documents__Sende__6E01572D">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="documents" Type="Self.documents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="documents">
+              <PropertyRef Name="SenderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocumentS__UserI__282DF8C2">
+          <End Role="users" Type="Self.users" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DocumentSignatures" Type="Self.DocumentSignatures" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DocumentSignatures">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__UserLogin__UserI__693CA210">
+          <End Role="users" Type="Self.users" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="UserLoginHistory" Type="Self.UserLoginHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserLoginHistory">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__UserProfi__UserI__66603565">
+          <End Role="users" Type="Self.users" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="UserProfiles" Type="Self.UserProfiles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserProfiles">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__UserRoles__RoleI__628FA481">
+          <End Role="roles" Type="Self.roles" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="UserRoles" Type="Self.UserRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="roles">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserRoles">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__UserRoles__UserI__619B8048">
+          <End Role="users" Type="Self.users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="UserRoles" Type="Self.UserRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserRoles">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DocSignerModelStoreContainer">
+          <EntitySet Name="document_objects" EntityType="Self.document_objects" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="document_pages" EntityType="Self.document_pages" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DocumentAuditHistory" EntityType="Self.DocumentAuditHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DocumentPermission" EntityType="Self.DocumentPermission" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="documents" EntityType="Self.documents" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DocumentSignatures" EntityType="Self.DocumentSignatures" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="roles" EntityType="Self.roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserLoginHistory" EntityType="Self.UserLoginHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserProfiles" EntityType="Self.UserProfiles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserRoles" EntityType="Self.UserRoles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__document___Assig__2739D489" Association="Self.FK__document___Assig__2739D489">
+            <End Role="users" EntitySet="users" />
+            <End Role="document_objects" EntitySet="document_objects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__document___Docum__7B5B524B" Association="Self.FK__document___Docum__7B5B524B">
+            <End Role="documents" EntitySet="documents" />
+            <End Role="document_pages" EntitySet="document_pages" />
+          </AssociationSet>
+          <AssociationSet Name="FK__document___PageI__7E37BEF6" Association="Self.FK__document___PageI__7E37BEF6">
+            <End Role="document_pages" EntitySet="document_pages" />
+            <End Role="document_objects" EntitySet="document_objects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocumentA__Docum__08B54D69" Association="Self.FK__DocumentA__Docum__08B54D69">
+            <End Role="documents" EntitySet="documents" />
+            <End Role="DocumentAuditHistory" EntitySet="DocumentAuditHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocumentA__UserI__2A164134" Association="Self.FK__DocumentA__UserI__2A164134">
+            <End Role="users" EntitySet="users" />
+            <End Role="DocumentAuditHistory" EntitySet="DocumentAuditHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocumentP__Docum__75A278F5" Association="Self.FK__DocumentP__Docum__75A278F5">
+            <End Role="documents" EntitySet="documents" />
+            <End Role="DocumentPermission" EntitySet="DocumentPermission" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocumentP__UserI__29221CFB" Association="Self.FK__DocumentP__UserI__29221CFB">
+            <End Role="users" EntitySet="users" />
+            <End Role="DocumentPermission" EntitySet="DocumentPermission" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocumentS__Docum__02084FDA" Association="Self.FK__DocumentS__Docum__02084FDA">
+            <End Role="documents" EntitySet="documents" />
+            <End Role="DocumentSignatures" EntitySet="DocumentSignatures" />
+          </AssociationSet>
+          <AssociationSet Name="FK__documents__Sende__6E01572D" Association="Self.FK__documents__Sende__6E01572D">
+            <End Role="users" EntitySet="users" />
+            <End Role="documents" EntitySet="documents" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocumentS__UserI__282DF8C2" Association="Self.FK__DocumentS__UserI__282DF8C2">
+            <End Role="users" EntitySet="users" />
+            <End Role="DocumentSignatures" EntitySet="DocumentSignatures" />
+          </AssociationSet>
+          <AssociationSet Name="FK__UserLogin__UserI__693CA210" Association="Self.FK__UserLogin__UserI__693CA210">
+            <End Role="users" EntitySet="users" />
+            <End Role="UserLoginHistory" EntitySet="UserLoginHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK__UserProfi__UserI__66603565" Association="Self.FK__UserProfi__UserI__66603565">
+            <End Role="users" EntitySet="users" />
+            <End Role="UserProfiles" EntitySet="UserProfiles" />
+          </AssociationSet>
+          <AssociationSet Name="FK__UserRoles__RoleI__628FA481" Association="Self.FK__UserRoles__RoleI__628FA481">
+            <End Role="roles" EntitySet="roles" />
+            <End Role="UserRoles" EntitySet="UserRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK__UserRoles__UserI__619B8048" Association="Self.FK__UserRoles__UserI__619B8048">
+            <End Role="users" EntitySet="users" />
+            <End Role="UserRoles" EntitySet="UserRoles" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DocSignerModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="document_objects">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="PageId" Type="Int32" />
+          <Property Name="ObjType" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PositionX" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="PositionY" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Width" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Height" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="ContentData" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="AssignedUserId" Type="Int32" />
+          <NavigationProperty Name="user" Relationship="Self.FK__document___Assig__7F2BE32F" FromRole="document_objects" ToRole="users" />
+          <NavigationProperty Name="document_pages" Relationship="Self.FK__document___PageI__7E37BEF6" FromRole="document_objects" ToRole="document_pages" />
+        </EntityType>
+        <EntityType Name="document_pages">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="DocumentId" Type="Int32" />
+          <Property Name="PageNumber" Type="Int32" Nullable="false" />
+          <Property Name="PaageImageUrl" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="document_objects" Relationship="Self.FK__document___PageI__7E37BEF6" FromRole="document_pages" ToRole="document_objects" />
+          <NavigationProperty Name="document" Relationship="Self.FK__document___Docum__7B5B524B" FromRole="document_pages" ToRole="documents" />
+        </EntityType>
+        <EntityType Name="DocumentAuditHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="DocumentId" Type="Int32" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="ActionTaken" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="LogTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="document" Relationship="Self.FK__DocumentA__Docum__08B54D69" FromRole="DocumentAuditHistory" ToRole="documents" />
+          <NavigationProperty Name="user" Relationship="Self.FK__DocumentA__UserI__09A971A2" FromRole="DocumentAuditHistory" ToRole="users" />
+        </EntityType>
+        <EntityType Name="DocumentPermission">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="DocumentId" Type="Int32" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="PermissionType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsViewed" Type="Boolean" />
+          <Property Name="ViewedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="document" Relationship="Self.FK__DocumentP__Docum__75A278F5" FromRole="DocumentPermission" ToRole="documents" />
+          <NavigationProperty Name="user" Relationship="Self.FK__DocumentP__UserI__76969D2E" FromRole="DocumentPermission" ToRole="users" />
+        </EntityType>
+        <EntityType Name="document">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FilePath" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="SenderId" Type="Int32" />
+          <Property Name="DocumentStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="WorkflowNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TotalPages" Type="Int32" />
+          <Property Name="FileSizeInKB" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedAt" Type="DateTime" Precision="3" />
+          <Property Name="CompletedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="document_pages" Relationship="Self.FK__document___Docum__7B5B524B" FromRole="documents" ToRole="document_pages" />
+          <NavigationProperty Name="DocumentAuditHistories" Relationship="Self.FK__DocumentA__Docum__08B54D69" FromRole="documents" ToRole="DocumentAuditHistory" />
+          <NavigationProperty Name="DocumentPermissions" Relationship="Self.FK__DocumentP__Docum__75A278F5" FromRole="documents" ToRole="DocumentPermission" />
+          <NavigationProperty Name="DocumentSignatures" Relationship="Self.FK__DocumentS__Docum__02084FDA" FromRole="documents" ToRole="DocumentSignatures" />
+          <NavigationProperty Name="user" Relationship="Self.FK__documents__Sende__6E01572D" FromRole="documents" ToRole="users" />
+          <Property Name="Deadline" Type="DateTime" Precision="3" />
+          <Property Name="BoxesJson" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="DocumentSignature">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="DocumentId" Type="Int32" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="SigningOrder" Type="Int32" />
+          <Property Name="IsCompleted" Type="Boolean" />
+          <Property Name="AssignedAt" Type="DateTime" Precision="3" />
+          <Property Name="SignedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="document" Relationship="Self.FK__DocumentS__Docum__02084FDA" FromRole="DocumentSignatures" ToRole="documents" />
+          <NavigationProperty Name="user" Relationship="Self.FK__DocumentS__UserI__02FC7413" FromRole="DocumentSignatures" ToRole="users" />
+        </EntityType>
+        <EntityType Name="role">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Role_Name" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="users" Relationship="Self.UserRoles" FromRole="roles" ToRole="users" />
+        </EntityType>
+        <EntityType Name="UserLoginHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="LoginTime" Type="DateTime" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="user" Relationship="Self.FK__UserLogin__UserI__693CA210" FromRole="UserLoginHistory" ToRole="users" />
+        </EntityType>
+        <EntityType Name="UserProfile">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CompanyName" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="Designation" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UserDefaultSign" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="user" Relationship="Self.FK__UserProfi__UserI__66603565" FromRole="UserProfiles" ToRole="users" />
+        </EntityType>
+        <EntityType Name="user">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="createdat" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="document_objects" Relationship="Self.FK__document___Assig__7F2BE32F" FromRole="users" ToRole="document_objects" />
+          <NavigationProperty Name="DocumentAuditHistories" Relationship="Self.FK__DocumentA__UserI__09A971A2" FromRole="users" ToRole="DocumentAuditHistory" />
+          <NavigationProperty Name="DocumentPermissions" Relationship="Self.FK__DocumentP__UserI__76969D2E" FromRole="users" ToRole="DocumentPermission" />
+          <NavigationProperty Name="documents" Relationship="Self.FK__documents__Sende__6E01572D" FromRole="users" ToRole="documents" />
+          <NavigationProperty Name="DocumentSignatures" Relationship="Self.FK__DocumentS__UserI__02FC7413" FromRole="users" ToRole="DocumentSignatures" />
+          <NavigationProperty Name="UserLoginHistories" Relationship="Self.FK__UserLogin__UserI__693CA210" FromRole="users" ToRole="UserLoginHistory" />
+          <NavigationProperty Name="UserProfiles" Relationship="Self.FK__UserProfi__UserI__66603565" FromRole="users" ToRole="UserProfiles" />
+          <NavigationProperty Name="roles" Relationship="Self.UserRoles" FromRole="users" ToRole="roles" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="PasswordResetToken" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="PasswordResetTokenExpiry" Type="DateTime" Precision="3" />
+        </EntityType>
+        <Association Name="FK__document___Assig__7F2BE32F">
+          <End Role="users" Type="Self.user" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="document_objects" Type="Self.document_objects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="document_objects">
+              <PropertyRef Name="AssignedUserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__document___PageI__7E37BEF6">
+          <End Role="document_pages" Type="Self.document_pages" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="document_objects" Type="Self.document_objects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="document_pages">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="document_objects">
+              <PropertyRef Name="PageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__document___Docum__7B5B524B">
+          <End Role="documents" Type="Self.document" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="document_pages" Type="Self.document_pages" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="documents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="document_pages">
+              <PropertyRef Name="DocumentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocumentA__Docum__08B54D69">
+          <End Role="documents" Type="Self.document" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DocumentAuditHistory" Type="Self.DocumentAuditHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="documents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DocumentAuditHistory">
+              <PropertyRef Name="DocumentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocumentA__UserI__09A971A2">
+          <End Role="users" Type="Self.user" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DocumentAuditHistory" Type="Self.DocumentAuditHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DocumentAuditHistory">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocumentP__Docum__75A278F5">
+          <End Role="documents" Type="Self.document" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DocumentPermission" Type="Self.DocumentPermission" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="documents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DocumentPermission">
+              <PropertyRef Name="DocumentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocumentP__UserI__76969D2E">
+          <End Role="users" Type="Self.user" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DocumentPermission" Type="Self.DocumentPermission" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DocumentPermission">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocumentS__Docum__02084FDA">
+          <End Role="documents" Type="Self.document" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DocumentSignatures" Type="Self.DocumentSignature" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="documents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DocumentSignatures">
+              <PropertyRef Name="DocumentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__documents__Sende__6E01572D">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="documents" Type="Self.document" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="documents">
+              <PropertyRef Name="SenderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocumentS__UserI__02FC7413">
+          <End Role="users" Type="Self.user" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DocumentSignatures" Type="Self.DocumentSignature" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DocumentSignatures">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__UserLogin__UserI__693CA210">
+          <End Role="users" Type="Self.user" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="UserLoginHistory" Type="Self.UserLoginHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserLoginHistory">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__UserProfi__UserI__66603565">
+          <End Role="users" Type="Self.user" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="UserProfiles" Type="Self.UserProfile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserProfiles">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UserRoles">
+          <End Role="roles" Type="Self.role" Multiplicity="*" />
+          <End Role="users" Type="Self.user" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="DocSignerEntities4" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="document_objects" EntityType="Self.document_objects" />
+          <EntitySet Name="document_pages" EntityType="Self.document_pages" />
+          <EntitySet Name="DocumentAuditHistories" EntityType="Self.DocumentAuditHistory" />
+          <EntitySet Name="DocumentPermissions" EntityType="Self.DocumentPermission" />
+          <EntitySet Name="documents" EntityType="Self.document" />
+          <EntitySet Name="DocumentSignatures" EntityType="Self.DocumentSignature" />
+          <EntitySet Name="roles" EntityType="Self.role" />
+          <EntitySet Name="UserLoginHistories" EntityType="Self.UserLoginHistory" />
+          <EntitySet Name="UserProfiles" EntityType="Self.UserProfile" />
+          <EntitySet Name="users" EntityType="Self.user" />
+          <AssociationSet Name="FK__document___Assig__7F2BE32F" Association="Self.FK__document___Assig__7F2BE32F">
+            <End Role="users" EntitySet="users" />
+            <End Role="document_objects" EntitySet="document_objects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__document___PageI__7E37BEF6" Association="Self.FK__document___PageI__7E37BEF6">
+            <End Role="document_pages" EntitySet="document_pages" />
+            <End Role="document_objects" EntitySet="document_objects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__document___Docum__7B5B524B" Association="Self.FK__document___Docum__7B5B524B">
+            <End Role="documents" EntitySet="documents" />
+            <End Role="document_pages" EntitySet="document_pages" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocumentA__Docum__08B54D69" Association="Self.FK__DocumentA__Docum__08B54D69">
+            <End Role="documents" EntitySet="documents" />
+            <End Role="DocumentAuditHistory" EntitySet="DocumentAuditHistories" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocumentA__UserI__09A971A2" Association="Self.FK__DocumentA__UserI__09A971A2">
+            <End Role="users" EntitySet="users" />
+            <End Role="DocumentAuditHistory" EntitySet="DocumentAuditHistories" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocumentP__Docum__75A278F5" Association="Self.FK__DocumentP__Docum__75A278F5">
+            <End Role="documents" EntitySet="documents" />
+            <End Role="DocumentPermission" EntitySet="DocumentPermissions" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocumentP__UserI__76969D2E" Association="Self.FK__DocumentP__UserI__76969D2E">
+            <End Role="users" EntitySet="users" />
+            <End Role="DocumentPermission" EntitySet="DocumentPermissions" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocumentS__Docum__02084FDA" Association="Self.FK__DocumentS__Docum__02084FDA">
+            <End Role="documents" EntitySet="documents" />
+            <End Role="DocumentSignatures" EntitySet="DocumentSignatures" />
+          </AssociationSet>
+          <AssociationSet Name="FK__documents__Sende__6E01572D" Association="Self.FK__documents__Sende__6E01572D">
+            <End Role="users" EntitySet="users" />
+            <End Role="documents" EntitySet="documents" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocumentS__UserI__02FC7413" Association="Self.FK__DocumentS__UserI__02FC7413">
+            <End Role="users" EntitySet="users" />
+            <End Role="DocumentSignatures" EntitySet="DocumentSignatures" />
+          </AssociationSet>
+          <AssociationSet Name="FK__UserLogin__UserI__693CA210" Association="Self.FK__UserLogin__UserI__693CA210">
+            <End Role="users" EntitySet="users" />
+            <End Role="UserLoginHistory" EntitySet="UserLoginHistories" />
+          </AssociationSet>
+          <AssociationSet Name="FK__UserProfi__UserI__66603565" Association="Self.FK__UserProfi__UserI__66603565">
+            <End Role="users" EntitySet="users" />
+            <End Role="UserProfiles" EntitySet="UserProfiles" />
+          </AssociationSet>
+          <AssociationSet Name="UserRoles" Association="Self.UserRoles">
+            <End Role="roles" EntitySet="roles" />
+            <End Role="users" EntitySet="users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DocSignerModelStoreContainer" CdmEntityContainer="DocSignerEntities4">
+          <EntitySetMapping Name="document_objects">
+            <EntityTypeMapping TypeName="DocSignerModel.document_objects">
+              <MappingFragment StoreEntitySet="document_objects">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="PageId" ColumnName="PageId" />
+                <ScalarProperty Name="ObjType" ColumnName="ObjType" />
+                <ScalarProperty Name="PositionX" ColumnName="PositionX" />
+                <ScalarProperty Name="PositionY" ColumnName="PositionY" />
+                <ScalarProperty Name="Width" ColumnName="Width" />
+                <ScalarProperty Name="Height" ColumnName="Height" />
+                <ScalarProperty Name="ContentData" ColumnName="ContentData" />
+                <ScalarProperty Name="AssignedUserId" ColumnName="AssignedUserId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="document_pages">
+            <EntityTypeMapping TypeName="DocSignerModel.document_pages">
+              <MappingFragment StoreEntitySet="document_pages">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="DocumentId" ColumnName="DocumentId" />
+                <ScalarProperty Name="PageNumber" ColumnName="PageNumber" />
+                <ScalarProperty Name="PaageImageUrl" ColumnName="PaageImageUrl" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DocumentAuditHistories">
+            <EntityTypeMapping TypeName="DocSignerModel.DocumentAuditHistory">
+              <MappingFragment StoreEntitySet="DocumentAuditHistory">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="DocumentId" ColumnName="DocumentId" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="ActionTaken" ColumnName="ActionTaken" />
+                <ScalarProperty Name="LogTime" ColumnName="LogTime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DocumentPermissions">
+            <EntityTypeMapping TypeName="DocSignerModel.DocumentPermission">
+              <MappingFragment StoreEntitySet="DocumentPermission">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="DocumentId" ColumnName="DocumentId" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="PermissionType" ColumnName="PermissionType" />
+                <ScalarProperty Name="IsViewed" ColumnName="IsViewed" />
+                <ScalarProperty Name="ViewedAt" ColumnName="ViewedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="documents">
+            <EntityTypeMapping TypeName="DocSignerModel.document">
+              <MappingFragment StoreEntitySet="documents">
+                <ScalarProperty Name="BoxesJson" ColumnName="BoxesJson" />
+                <ScalarProperty Name="Deadline" ColumnName="Deadline" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+                <ScalarProperty Name="SenderId" ColumnName="SenderId" />
+                <ScalarProperty Name="DocumentStatus" ColumnName="DocumentStatus" />
+                <ScalarProperty Name="WorkflowNo" ColumnName="WorkflowNo" />
+                <ScalarProperty Name="TotalPages" ColumnName="TotalPages" />
+                <ScalarProperty Name="FileSizeInKB" ColumnName="FileSizeInKB" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="UpdatedAt" ColumnName="UpdatedAt" />
+                <ScalarProperty Name="CompletedAt" ColumnName="CompletedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DocumentSignatures">
+            <EntityTypeMapping TypeName="DocSignerModel.DocumentSignature">
+              <MappingFragment StoreEntitySet="DocumentSignatures">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="DocumentId" ColumnName="DocumentId" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="SigningOrder" ColumnName="SigningOrder" />
+                <ScalarProperty Name="IsCompleted" ColumnName="IsCompleted" />
+                <ScalarProperty Name="AssignedAt" ColumnName="AssignedAt" />
+                <ScalarProperty Name="SignedAt" ColumnName="SignedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="roles">
+            <EntityTypeMapping TypeName="DocSignerModel.role">
+              <MappingFragment StoreEntitySet="roles">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Role_Name" ColumnName="Role_Name" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserLoginHistories">
+            <EntityTypeMapping TypeName="DocSignerModel.UserLoginHistory">
+              <MappingFragment StoreEntitySet="UserLoginHistory">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="LoginTime" ColumnName="LoginTime" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserProfiles">
+            <EntityTypeMapping TypeName="DocSignerModel.UserProfile">
+              <MappingFragment StoreEntitySet="UserProfiles">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="CompanyName" ColumnName="CompanyName" />
+                <ScalarProperty Name="Designation" ColumnName="Designation" />
+                <ScalarProperty Name="UserDefaultSign" ColumnName="UserDefaultSign" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="DocSignerModel.user">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="PasswordResetTokenExpiry" ColumnName="PasswordResetTokenExpiry" />
+                <ScalarProperty Name="PasswordResetToken" ColumnName="PasswordResetToken" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="createdat" ColumnName="createdat" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="UserRoles" TypeName="DocSignerModel.UserRoles" StoreEntitySet="UserRoles">
+            <EndProperty Name="roles">
+              <ScalarProperty Name="ID" ColumnName="RoleId" />
+            </EndProperty>
+            <EndProperty Name="users">
+              <ScalarProperty Name="ID" ColumnName="UserId" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
